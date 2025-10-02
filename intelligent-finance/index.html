@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intelligent Finance - Smart Financial Management</title>
+    <meta name="description" content="Intelligent Finance - A modern, privacy-focused financial management application with AI-powered insights and local data storage." />
+    <meta name="keywords" content="finance, accounting, budgeting, financial management, AI insights, privacy" />
+    <meta name="author" content="Intelligent Finance" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://infin.storo.biz.id/" />
+    <meta property="og:title" content="Intelligent Finance - Smart Financial Management" />
+    <meta property="og:description" content="A modern, privacy-focused financial management application with AI-powered insights and local data storage." />
+    <meta property="og:image" content="https://infin.storo.biz.id/og-image.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://infin.storo.biz.id/" />
+    <meta property="twitter:title" content="Intelligent Finance - Smart Financial Management" />
+    <meta property="twitter:description" content="A modern, privacy-focused financial management application with AI-powered insights and local data storage." />
+    <meta property="twitter:image" content="https://infin.storo.biz.id/og-image.png" />
+    
+    <!-- Security -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://aistudiocdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.openai.com https://generativelanguage.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    
+    <!-- PWA -->
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Intelligent Finance" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    
+    <!-- Analytics placeholders (will be populated by build process) -->
+    <script>
+      // PostHog and Sentry will be initialized here if keys are provided
+      window.ANALYTICS_CONFIG = {
+        posthogKey: '%VITE_POSTHOG_KEY%',
+        posthogHost: '%VITE_POSTHOG_HOST%',
+        sentryDsn: '%VITE_SENTRY_DSN%',
+        environment: '%NODE_ENV%'
+      };
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3e%3cpath fill='%233b82f6' d='M10 6c0-.55.45-1 1-1h2c.55 0 1 .45 1 1v20c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1V6z M18 5h6c.55 0 1 .45 1 1v5c0 .55-.45 1-1 1h-6V5z'/%3e%3cpath fill='%2371717a' d='M18 15h4c.55 0 1 .45 1 1v3c0 .55-.45 1-1 1h-4v-5z'/%3e%3c/svg%3e">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+            },
+            borderRadius: {
+              '2xl': '1rem',
+            },
+            colors: {
+              primary: {"50":"#eff6ff","100":"#dbeafe","200":"#bfdbfe","300":"#93c5fd","400":"#60a5fa","500":"#3b82f6","600":"#2563eb","700":"#1d4ed8","800":"#1e40af","900":"#1e3a8a","950":"#172554"},
+              neutral: {"50":"#fafafa","100":"#f4f4f5","200":"#e4e4e7","300":"#d4d4d8","400":"#a1a1aa","500":"#71717a","600":"#5252b","700":"#3f3f46","800":"#27272a","900":"#18181b","950":"#09090b"},
+            },
+          },
+        },
+      };
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.2.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.21.0",
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0",
+    "typescript": "https://aistudiocdn.com/typescript@^5.9.2",
+    "idb": "https://aistudiocdn.com/idb@^8.0.3",
+    "jspdf": "https://aistudiocdn.com/jspdf@^2.5.1",
+    "html2canvas": "https://aistudiocdn.com/html2canvas@^1.4.1"
+  }
+}
+</script>
+<style>
+  :root {
+    --font-size-base: 16px; /* medium */
+  }
+  html.font-small { --font-size-base: 14px; }
+  html.font-large { --font-size-base: 18px; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: var(--font-size-base);
+  }
+  
+  /* High Contrast Mode */
+  .high-contrast {
+    --color-bg-default: #000000;
+    --color-text-default: #FFFFFF;
+    --color-primary: #FFFF00;
+    --color-border: #FFFFFF;
+    --color-bg-offset: #1a1a1a;
+    --color-text-muted: #CCCCCC;
+    --color-accent: #00FFFF;
+  }
+  .high-contrast body { background-color: var(--color-bg-default); color: var(--color-text-default); }
+  .high-contrast .bg-white, .high-contrast .dark\\:bg-neutral-900, .high-contrast .dark\\:bg-neutral-800\/50, .high-contrast .bg-neutral-50 { background-color: var(--color-bg-offset) !important; }
+  .high-contrast .text-neutral-800, .high-contrast .dark\\:text-neutral-100 { color: var(--color-text-default) !important; }
+  .high-contrast .border-neutral-200, .high-contrast .dark\\:border-neutral-800 { border-color: var(--color-border) !important; }
+  .high-contrast .bg-primary-600 { background-color: var(--color-primary) !important; color: #000 !important; }
+  .high-contrast .text-primary-600 { color: var(--color-primary) !important; }
+  .high-contrast .text-neutral-500, .high-contrast .dark\\:text-neutral-400 { color: var(--color-text-muted) !important; }
+
+  /* Accessibility: Visible Focus Ring */
+  *:focus-visible {
+    outline: 3px solid #60a5fa !important; /* Tailwind's primary-400 */
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .high-contrast *:focus-visible {
+     outline-color: var(--color-accent) !important;
+  }
+
+  /* Accessibility: Reduce Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+  }
+  
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out forwards;
+  }
+</style>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-neutral-50 dark:bg-neutral-950 transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
